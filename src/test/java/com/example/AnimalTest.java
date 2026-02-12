@@ -15,19 +15,21 @@ public class AnimalTest {
     private final String animalKind;
     private final List<String> expectedFood;
     private final boolean shouldThrowException;
+    private final String expectedExceptionMessage;
 
-    public AnimalTest(String animalKind, List<String> expectedFood, boolean shouldThrowException) {
+    public AnimalTest(String animalKind, List<String> expectedFood, boolean shouldThrowException, String expectedExceptionMessage) {
         this.animalKind = animalKind;
         this.expectedFood = expectedFood;
         this.shouldThrowException = shouldThrowException;
+        this.expectedExceptionMessage = expectedExceptionMessage;
     }
 
     @Parameterized.Parameters
     public static Object[][] getData() {
         return new Object[][] {
-                {"Травоядное", Arrays.asList("Трава", "Различные растения"), false},
-                {"Хищник", Arrays.asList("Животные", "Птицы", "Рыба"), false},
-                {"Неизвестный", null, true}
+                {"Травоядное", Arrays.asList("Трава", "Различные растения"), false, null},
+                {"Хищник", Arrays.asList("Животные", "Птицы", "Рыба"), false, null},
+                {"Неизвестный", null, true, "Неизвестный вид животного, используйте значение Травоядное или Хищник"}
         };
     }
 
@@ -40,12 +42,11 @@ public class AnimalTest {
                 animal.getFood(animalKind);
                 fail("Должно было выбросить исключение");
             } catch (Exception e) {
-                assertEquals("Неизвестный вид животного, используйте значение Травоядное или Хищник",
-                        e.getMessage());
+                assertEquals(expectedExceptionMessage, e.getMessage());
             }
         } else {
             List<String> actualFood = animal.getFood(animalKind);
-            assertEquals("Еда должна соответствовать типу животного", expectedFood, actualFood);
+            assertEquals(expectedFood, actualFood);
         }
     }
 
@@ -53,6 +54,6 @@ public class AnimalTest {
     public void testGetFamily() {
         Animal animal = new Animal();
         String expected = "Существует несколько семейств: заячьи, беличьи, мышиные, кошачьи, псовые, медвежьи, куньи";
-        assertEquals("Должно возвращаться описание семейств", expected, animal.getFamily());
+        assertEquals(expected, animal.getFamily());
     }
 }

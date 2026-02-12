@@ -5,9 +5,10 @@ import java.util.List;
 public class Lion {
 
     private boolean hasMane;
-    private Predator predator;
+    private Feline feline;  // Зависимость от Feline, а не от Predator
 
-    public Lion(String sex, Predator predator) throws Exception {
+    // Только один конструктор с инъекцией Feline
+    public Lion(String sex, Feline feline) throws Exception {
         if ("Самец".equals(sex)) {
             hasMane = true;
         } else if ("Самка".equals(sex)) {
@@ -15,16 +16,11 @@ public class Lion {
         } else {
             throw new Exception("Используйте допустимые значения пола животного - самец или самка");
         }
-        this.predator = predator;
+        this.feline = feline;
     }
 
     public int getKittens() {
-        // Упрощаем логику - пусть всегда возвращает 0, если predator не Feline
-        // Или лучше внедрить зависимость на Feline напрямую
-        if (predator instanceof Feline) {
-            return ((Feline) predator).getKittens();
-        }
-        return 0;
+        return feline.getKittens();
     }
 
     public boolean doesHaveMane() {
@@ -32,6 +28,6 @@ public class Lion {
     }
 
     public List<String> getFood() throws Exception {
-        return predator.eatMeat();
+        return feline.eatMeat();
     }
 }

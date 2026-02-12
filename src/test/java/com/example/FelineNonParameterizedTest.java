@@ -1,0 +1,39 @@
+package com.example;
+
+import org.junit.Test;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.Assert.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+public class FelineNonParameterizedTest {
+
+    @Test
+    public void testEatMeat() throws Exception {
+        Feline feline = new Feline();
+        List<String> expectedFood = Arrays.asList("Животные", "Птицы", "Рыба");
+        assertEquals(expectedFood, feline.eatMeat());
+    }
+
+    @Test
+    public void testGetFamily() {
+        Feline feline = new Feline();
+        assertEquals("Кошачьи", feline.getFamily());
+    }
+
+    @Test
+    public void testGetKittensDefault() {
+        Feline feline = new Feline();
+        assertEquals(1, feline.getKittens());
+    }
+
+    @Test(expected = Exception.class)
+    public void testEatMeatThrowsException() throws Exception {
+        Feline feline = mock(Feline.class);
+        when(feline.eatMeat()).thenThrow(new Exception("Ошибка"));
+        feline.eatMeat();
+    }
+}

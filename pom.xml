@@ -61,6 +61,8 @@
                 <configuration>
                     <includes>
                         <include>**/*Test.java</include>
+                        <include>**/*ParameterizedTest.java</include>
+                        <include>**/*NonParameterizedTest.java</include>
                     </includes>
                 </configuration>
             </plugin>
